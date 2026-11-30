@@ -6,7 +6,7 @@
 <title>hana's poetry collection</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --lavender:#d9c9e8; --cream:#faf5e8; --ink:#4b352b; --paper:#fffaf0; }
+  :root { --lavender:#d9c9e8; --cream:#f6eedf; --ink:#4b352b; --paper:#f4ead9; }
   * { box-sizing:border-box; }
   body {
     margin:0; min-height:100vh; color:var(--ink);
@@ -21,7 +21,7 @@
   .eyebrow { font:700 11px/1.4 "Quicksand",sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--ink); }
   h1 { font-size:clamp(36px, 6vw, 62px); line-height:1.1; margin:13px 0 12px; color:var(--ink); font-weight:700; }
   .subtitle { font-size:16px; margin:0; color:var(--ink); letter-spacing:.04em; font-weight:700; }
-  .panel { background:rgba(255,250,240,.96); border:1px solid rgba(244,235,219,.95); border-radius:24px; padding:28px; box-shadow:0 12px 35px rgba(85,59,116,.12); }
+  .panel { background:rgba(246,238,222,.97); border:1px solid #e8dcc8; border-radius:24px; padding:28px; box-shadow:0 12px 35px rgba(85,59,116,.12); }
   .genre-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:0 0 26px; }
   .genre-btn { border:1px solid #e4d5f1; border-radius:16px; padding:15px 10px; background:linear-gradient(135deg,var(--paper) 0%,#f7f1f8 100%); color:var(--ink); font:700 14px "Quicksand",sans-serif; cursor:pointer; transition:.18s ease; box-shadow:0 3px 0 #eee3f7; }
   .genre-btn:hover,.genre-btn:focus-visible { transform:translateY(-2px); box-shadow:0 5px 12px #d9c9eb; outline:none; }
@@ -43,7 +43,7 @@
   .dialog-top h3 { margin:0; font-size:27px; font-weight:700; color:var(--ink); }
   .close { border:0; background:#f2eafa; color:var(--ink); border-radius:50%; width:34px; height:34px; font-size:20px; cursor:pointer; font-weight:700; }
   .poem-body { white-space:pre-wrap; line-height:1.5; font-size:17px; font-weight:500; margin:20px 0 0; color:var(--ink); font-family:"Nunito","Quicksand",sans-serif; }
-  .surprise-btn { position:absolute; right:22px; bottom:22px; z-index:10; width:56px; height:56px; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:var(--ink); font-size:36px; cursor:pointer; transition:transform .18s ease,filter .18s ease; }
+  .surprise-btn { position:absolute; right:22px; bottom:22px; z-index:10; width:56px; height:56px; display:grid; place-items:center; border:1px solid #e2d2ba; border-radius:50%; background:var(--paper); color:var(--ink); font-size:36px; cursor:pointer; box-shadow:0 4px 12px rgba(75,53,43,.12); transition:transform .18s ease,filter .18s ease; }
   .surprise-btn:hover,.surprise-btn:focus-visible { transform:translateY(-3px); filter:drop-shadow(0 4px 5px rgba(75,53,43,.28)); }
   .surprise-btn:focus-visible { outline:3px solid #bba2ce; outline-offset:3px; }
   .surprise-tooltip { position:absolute; top:50%; right:calc(100% + 10px); transform:translateY(-50%); padding:8px 12px; border:1px solid #e8dccb; border-radius:999px; background:var(--paper); color:var(--ink); font:700 13px "Quicksand",sans-serif; white-space:nowrap; box-shadow:0 4px 12px rgba(75,53,43,.12); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .15s ease; }
