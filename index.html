@@ -16,7 +16,7 @@
     background-image:linear-gradient(90deg,rgba(201,184,222,.4) 50%,transparent 50%),linear-gradient(rgba(201,184,222,.4) 50%,transparent 50%);
     background-size:28px 28px;
   }
-  .page { width:min(1000px, calc(100% - 32px)); margin:0 auto; padding:48px 0 64px; }
+  .page { position:relative; width:min(1000px, calc(100% - 32px)); margin:0 auto; padding:48px 0 64px; }
   header { text-align:center; padding:34px 18px 28px; }
   .eyebrow { font:700 11px/1.4 "Quicksand",sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--ink); }
   h1 { font-size:clamp(36px, 6vw, 62px); line-height:1.1; margin:13px 0 12px; color:var(--ink); font-weight:700; }
@@ -43,7 +43,7 @@
   .dialog-top h3 { margin:0; font-size:27px; font-weight:700; color:var(--ink); }
   .close { border:0; background:#f2eafa; color:var(--ink); border-radius:50%; width:34px; height:34px; font-size:20px; cursor:pointer; font-weight:700; }
   .poem-body { white-space:pre-wrap; line-height:1.5; font-size:17px; font-weight:500; margin:20px 0 0; color:var(--ink); font-family:"Nunito","Quicksand",sans-serif; }
-  .surprise-btn { position:fixed; right:22px; bottom:22px; z-index:10; width:56px; height:56px; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:var(--ink); font-size:36px; cursor:pointer; transition:transform .18s ease,filter .18s ease; }
+  .surprise-btn { position:absolute; right:22px; bottom:22px; z-index:10; width:56px; height:56px; display:grid; place-items:center; border:0; border-radius:50%; background:transparent; color:var(--ink); font-size:36px; cursor:pointer; transition:transform .18s ease,filter .18s ease; }
   .surprise-btn:hover,.surprise-btn:focus-visible { transform:translateY(-3px); filter:drop-shadow(0 4px 5px rgba(75,53,43,.28)); }
   .surprise-btn:focus-visible { outline:3px solid #bba2ce; outline-offset:3px; }
   .surprise-tooltip { position:absolute; top:50%; right:calc(100% + 10px); transform:translateY(-50%); padding:8px 12px; border:1px solid #e8dccb; border-radius:999px; background:var(--paper); color:var(--ink); font:700 13px "Quicksand",sans-serif; white-space:nowrap; box-shadow:0 4px 12px rgba(75,53,43,.12); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .15s ease; }
@@ -71,6 +71,10 @@
     <div class="poem-list" id="poem-list"></div>
   </section>
   <footer>Made with love, one line at a time. ✿</footer>
+  <button class="surprise-btn" id="surprise-me" type="button" aria-label="Surprise me with a random poem">
+    <span aria-hidden="true">☕</span>
+    <span class="surprise-tooltip" aria-hidden="true">Surprise Me!</span>
+  </button>
 </main>
 
 <dialog id="read-dialog">
@@ -79,10 +83,6 @@
     <div class="poem-body" id="read-body"></div>
   </div>
 </dialog>
-<button class="surprise-btn" id="surprise-me" type="button" aria-label="Surprise me with a random poem">
-  <span aria-hidden="true">☕</span>
-  <span class="surprise-tooltip" aria-hidden="true">Surprise Me!</span>
-</button>
 <script>
 const genres = {
   nature: "Nature",
