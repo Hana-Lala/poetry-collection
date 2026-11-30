@@ -427,7 +427,7 @@ function render() {
     button.className = "poem-card";
     button.type = "button";
     const title = document.createElement("span"); title.className = "poem-title"; title.textContent = poem.title;
-    const hint = document.createElement("span"); hint.className = "poem-hint"; hint.textContent = "Open me ✉";
+    const hint = document.createElement("span"); hint.className = "poem-hint"; hint.textContent = "Open me ➳";
     button.append(title, hint);
     button.addEventListener("click", () => openPoem(poem));
     list.appendChild(button);
