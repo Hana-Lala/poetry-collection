@@ -6,43 +6,43 @@
 <title>hana's poetry collection</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --lavender:#d9c6f2; --deep:#684b8e; --ink:#463458; --paper:#fff; }
+  :root { --lavender:#d9c9e8; --cream:#fbf8f1; --ink:#4b352b; --paper:#fff; }
   * { box-sizing:border-box; }
   body {
     margin:0; min-height:100vh; color:var(--ink);
     font-family: "Quicksand", sans-serif;
     font-weight: 500;
-    background-color:var(--lavender);
-    background-image:radial-gradient(circle, rgba(255,255,255,.96) 2.2px, transparent 2.7px);
-    background-size:28px 28px;
+    background-color:var(--cream);
+    background-image:linear-gradient(90deg,rgba(201,184,222,.5) 50%,transparent 50%),linear-gradient(rgba(201,184,222,.5) 50%,transparent 50%);
+    background-size:56px 56px;
   }
   .page { width:min(1000px, calc(100% - 32px)); margin:0 auto; padding:48px 0 64px; }
   header { text-align:center; padding:34px 18px 28px; }
-  .eyebrow { font:700 11px/1.4 "Quicksand",sans-serif; letter-spacing:.24em; text-transform:uppercase; color:#765d94; }
-  h1 { font-size:clamp(36px, 6vw, 62px); line-height:1.1; margin:13px 0 12px; color:#533b72; font-weight:700; }
-  .subtitle { font-size:16px; margin:0; color:#806b98; letter-spacing:.04em; font-weight:700; }
-  .panel { background:rgba(255,255,255,.88); border:1px solid rgba(255,255,255,.95); border-radius:24px; padding:28px; box-shadow:0 12px 35px rgba(85,59,116,.12); }
+  .eyebrow { font:700 11px/1.4 "Quicksand",sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--ink); }
+  h1 { font-size:clamp(36px, 6vw, 62px); line-height:1.1; margin:13px 0 12px; color:var(--ink); font-weight:700; }
+  .subtitle { font-size:16px; margin:0; color:var(--ink); letter-spacing:.04em; font-weight:700; }
+  .panel { background:rgba(255,251,244,.94); border:1px solid rgba(255,255,255,.95); border-radius:24px; padding:28px; box-shadow:0 12px 35px rgba(85,59,116,.12); }
   .genre-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:0 0 26px; }
-  .genre-btn { border:1px solid #e4d5f1; border-radius:16px; padding:15px 10px; background:linear-gradient(135deg,#fff 0%,#fbf7ff 100%); color:#74558f; font:700 14px "Quicksand",sans-serif; cursor:pointer; transition:.18s ease; box-shadow:0 3px 0 #eee3f7; }
+  .genre-btn { border:1px solid #e4d5f1; border-radius:16px; padding:15px 10px; background:linear-gradient(135deg,#fffdf8 0%,#f8f3fb 100%); color:var(--ink); font:700 14px "Quicksand",sans-serif; cursor:pointer; transition:.18s ease; box-shadow:0 3px 0 #eee3f7; }
   .genre-btn:hover,.genre-btn:focus-visible { transform:translateY(-2px); box-shadow:0 5px 12px #d9c9eb; outline:none; }
-  .genre-btn.active { background:#eee3fa; border-color:#cdb5e5; color:#684b8e; box-shadow:inset 0 0 0 1px #e2d2f1, 0 3px 0 #dfd0ed; }
+  .genre-btn.active { background:#eee3fa; border-color:#cdb5e5; color:var(--ink); box-shadow:inset 0 0 0 1px #e2d2f1, 0 3px 0 #dfd0ed; }
   .section-head { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #eadff5; padding-bottom:15px; }
-  h2 { margin:0; color:#5c427b; font-size:29px; font-weight:700; }
-  .count { font:700 12px "Quicksand",sans-serif; color:#8a75a2; }
+  h2 { margin:0; color:var(--ink); font-size:29px; font-weight:700; }
+  .count { font:700 12px "Quicksand",sans-serif; color:var(--ink); }
   .poem-list { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; padding-top:18px; }
-  .poem-card { text-align:left; padding:17px 18px; border:1px solid #eadff5; background:#fff; border-radius:15px; cursor:pointer; color:#5a4374; transition:.18s ease; }
+  .poem-card { text-align:left; padding:17px 18px; border:1px solid #eadff5; background:#fffdf8; border-radius:15px; cursor:pointer; color:var(--ink); transition:.18s ease; }
   .poem-card:hover { border-color:#bda4da; background:#fcf9ff; transform:translateY(-1px); }
   .poem-title { display:block; font-size:19px; font-weight:700; }
-  .poem-hint { display:block; margin-top:6px; font:700 12px "Quicksand",sans-serif; color:#9a87ad; }
-  .empty { grid-column:1/-1; padding:34px 18px; text-align:center; border:1px dashed #d8c6e9; border-radius:16px; color:#806b98; line-height:1.6; font-weight:700; }
-  footer { text-align:center; color:#715a8a; font-size:14px; font-weight:700; padding:22px 10px 0; }
+  .poem-hint { display:block; margin-top:6px; font:700 12px "Quicksand",sans-serif; color:var(--ink); }
+  .empty { grid-column:1/-1; padding:34px 18px; text-align:center; border:1px dashed #d8c6e9; border-radius:16px; color:var(--ink); line-height:1.6; font-weight:700; }
+  footer { text-align:center; color:var(--ink); font-size:14px; font-weight:700; padding:22px 10px 0; }
   dialog { width:min(600px, calc(100% - 28px)); border:1px solid #e6d9f3; border-radius:24px; padding:0; color:var(--ink); background:linear-gradient(145deg,#fffaff 0%,#fbf7ff 55%,#f3ebfc 100%); box-shadow:0 20px 70px #4c356455; }
   dialog::backdrop { background:rgba(48,31,65,.45); backdrop-filter:blur(3px); }
   .dialog-inner { padding:28px; }
   .dialog-top { display:flex; justify-content:space-between; gap:12px; align-items:start; }
-  .dialog-top h3 { margin:0; font-size:27px; font-weight:700; color:#5c427b; }
-  .close { border:0; background:#f2eafa; color:#694d89; border-radius:50%; width:34px; height:34px; font-size:20px; cursor:pointer; font-weight:700; }
-  .poem-body { white-space:pre-wrap; line-height:1.5; font-size:17px; font-weight:500; margin:20px 0 0; color:#51356d; font-family:"Nunito","Quicksand",sans-serif; }
+  .dialog-top h3 { margin:0; font-size:27px; font-weight:700; color:var(--ink); }
+  .close { border:0; background:#f2eafa; color:var(--ink); border-radius:50%; width:34px; height:34px; font-size:20px; cursor:pointer; font-weight:700; }
+  .poem-body { white-space:pre-wrap; line-height:1.5; font-size:17px; font-weight:500; margin:20px 0 0; color:var(--ink); font-family:"Nunito","Quicksand",sans-serif; }
   @media(max-width:640px) { .page{padding-top:24px}.panel{padding:18px}.genre-nav{grid-template-columns:repeat(2,1fr)}.poem-list{grid-template-columns:1fr}.section-head{align-items:flex-end} }
 </style>
 </head>
