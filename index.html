@@ -43,6 +43,11 @@
   .dialog-top h3 { margin:0; font-size:27px; font-weight:700; color:var(--ink); }
   .close { border:0; background:#f2eafa; color:var(--ink); border-radius:50%; width:34px; height:34px; font-size:20px; cursor:pointer; font-weight:700; }
   .poem-body { white-space:pre-wrap; line-height:1.5; font-size:17px; font-weight:500; margin:20px 0 0; color:var(--ink); font-family:"Nunito","Quicksand",sans-serif; }
+  .surprise-btn { position:fixed; right:22px; bottom:22px; z-index:10; width:56px; height:56px; display:grid; place-items:center; border:1px solid #d8c5e3; border-radius:50%; background:linear-gradient(145deg,var(--paper),#f0e8f5); color:var(--ink); font-size:30px; cursor:pointer; box-shadow:0 5px 16px rgba(75,53,43,.18); transition:transform .18s ease,box-shadow .18s ease; }
+  .surprise-btn:hover,.surprise-btn:focus-visible { transform:translateY(-3px); box-shadow:0 8px 20px rgba(75,53,43,.22); }
+  .surprise-btn:focus-visible { outline:3px solid #bba2ce; outline-offset:3px; }
+  .surprise-tooltip { position:absolute; top:50%; right:calc(100% + 10px); transform:translateY(-50%); padding:8px 12px; border:1px solid #e8dccb; border-radius:999px; background:var(--paper); color:var(--ink); font:700 13px "Quicksand",sans-serif; white-space:nowrap; box-shadow:0 4px 12px rgba(75,53,43,.12); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .15s ease; }
+  .surprise-btn:hover .surprise-tooltip,.surprise-btn:focus-visible .surprise-tooltip { opacity:1; visibility:visible; }
   @media(max-width:640px) { .page{padding-top:24px}.panel{padding:18px}.genre-nav{grid-template-columns:repeat(2,1fr)}.poem-list{grid-template-columns:1fr}.section-head{align-items:flex-end} }
 </style>
 </head>
@@ -74,6 +79,10 @@
     <div class="poem-body" id="read-body"></div>
   </div>
 </dialog>
+<button class="surprise-btn" id="surprise-me" type="button" aria-label="Surprise me with a random poem">
+  <span aria-hidden="true">🍄</span>
+  <span class="surprise-tooltip" aria-hidden="true">Surprise Me!</span>
+</button>
 <script>
 const genres = {
   nature: "Nature",
@@ -394,6 +403,12 @@ const list = document.getElementById("poem-list");
 const heading = document.getElementById("genre-heading");
 const count = document.getElementById("poem-count");
 
+function openPoem(poem) {
+  document.getElementById("read-title").textContent = poem.title;
+  document.getElementById("read-body").textContent = poem.body;
+  document.getElementById("read-dialog").showModal();
+}
+
 function render() {
   heading.textContent = genres[currentGenre];
   document.querySelectorAll(".genre-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.genre === currentGenre));
@@ -414,16 +429,16 @@ function render() {
     const title = document.createElement("span"); title.className = "poem-title"; title.textContent = poem.title;
     const hint = document.createElement("span"); hint.className = "poem-hint"; hint.textContent = "Click to read";
     button.append(title, hint);
-    button.addEventListener("click", () => {
-      document.getElementById("read-title").textContent = poem.title;
-      document.getElementById("read-body").textContent = poem.body;
-      document.getElementById("read-dialog").showModal();
-    });
+    button.addEventListener("click", () => openPoem(poem));
     list.appendChild(button);
   });
 }
 
 document.querySelectorAll(".genre-btn").forEach(btn => btn.addEventListener("click", () => { currentGenre = btn.dataset.genre; render(); }));
+document.getElementById("surprise-me").addEventListener("click", () => {
+  const poem = poems[Math.floor(Math.random() * poems.length)];
+  openPoem(poem);
+});
 
 document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => document.getElementById(btn.dataset.close).close()));
 render();
